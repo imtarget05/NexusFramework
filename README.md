@@ -1,41 +1,29 @@
-# NexusFramework — Reusable Game Systems
+# NexusFramework — Reusable Game Systems Package & Workbench
 
-**Status: Core library (8/8 .NET 8 checks) and microbenchmarks VERIFIED. Unity Editor workbench, Unity Test Runner (12 authored tests), and build pending Unity `6000.3.10f1` license.**
+> **Recruiter Quick View:** Independently authored by **Mai Nguyen Binh Tan** (MIT License). Architecturally inspired by modular framework patterns in [EllanJiang/GameFramework](https://github.com/EllanJiang/GameFramework); **zero upstream code or assets copied.**
 
-A standalone Unity 6 workbench and embedded reusable UPM package (`Packages/com.nexus.framework`). Architecturally inspired by modular framework patterns in [EllanJiang/GameFramework](https://github.com/EllanJiang/GameFramework); zero upstream code or assets copied.
+## Personal Contributions
+- **Embedded UPM Package (`Packages/com.nexus.framework/Runtime/`)**:
+  - `StateMachine<T>`: explicit legal transition graph; illegal transitions leave state unchanged.
+  - `ObjectPool<T>`: bounded, identity-tracked (`ReferenceComparer<T>`) pool; rejects foreign/double returns.
+  - `EventBus`: typed pub/sub with `IDisposable` tokens and safe snapshot unsubscribe during dispatch.
+  - `Lifecycle`: ordered start, reverse shutdown, rollback on partial failure, duplicate-registration & reentrancy guards.
+  - `ResourceLeaseCache`: reference-counted `Resources` leases.
+  - `RetryReadClient`: cancellable GET client with bounded retries on transient 5xx/429 classifications.
+- **Demo Workbench & Editor Tools (`Assets/Demo/`, `Assets/Editor/`)**: interactive Systems Workbench scene & generator.
+- **Automated Tests & CI (`Tools/CoreChecks/`, `Assets/Tests/`, `.github/workflows/`)**: 8 license-free `.NET 8` core checks + 12 authored Unity tests (11 EditMode, 1 PlayMode).
 
-## Modules
-| Module | Behavior | Verified |
+## Verification Status (2026-12-25)
+| Check | Status | Evidence |
 |---|---|---|
-| `StateMachine<T>` | Explicit legal transition graph with `Changed` event; illegal edge leaves state unchanged | `.NET 8 CoreChecks` PASS |
-| `ObjectPool<T>` | Bounded, identity-tracked pool (`ReferenceComparer<T>`); rejects foreign/double returns | `.NET 8 CoreChecks` PASS + 500k ops (`40B` alloc) |
-| `EventBus` | Typed pub/sub with `IDisposable` tokens & safe snapshot unsubscribe during dispatch | `.NET 8 CoreChecks` PASS + 200k ops (`43.03ms`) |
-| `Lifecycle` | Ordered start, reverse shutdown, rollback on failure, reentrancy & duplicate guards | `.NET 8 CoreChecks` PASS |
-| `ResourceLeaseCache` | Reference-counted `Resources` leases; removes cache entry on last dispose | Source complete; Unity test pending |
-| `RetryReadClient` | Cancellable GET with bounded retry on transient 5xx/429 classifications | `.NET 8 CoreChecks` PASS |
-| Systems Workbench | In-editor/PlayMode interactive GUI for all modules | Requires Unity `6000.3.10f1` |
-
-## Verified Results (2026-12-25)
-- **`.NET 8 CoreChecks`**: **8/8 PASSED** (`dotnet run --project Tools/CoreChecks/CoreChecks.csproj -c Release`).
-- **Benchmarks** (Ubuntu 24.04, 4 vCPUs, .NET 8.0.34 Release):
-  - `ObjectPool` 500,000 rent/return cycles: `51.34 ms`, `created=1`, `40 bytes` allocated on managed thread.
-  - `EventBus` 200,000 snapshot dispatches: `43.03 ms`, `200,000` delivered.
-- **Pending**: Unity EditMode (11 authored) & PlayMode (1 authored) tests and build require Unity `6000.3.10f1` with a valid license.
+| `.NET 8 CoreChecks` (8 checks) | **PASS (8/8)** | [GitHub Actions](https://github.com/imtarget05/NexusFramework/actions/runs/51786752846) |
+| `.NET 8` Microbenchmarks (4 vCPUs, Release) | **MEASURED** | `ObjectPool`: 500,000 cycles in `51.34ms` (`created=1`, `40B` managed alloc); `EventBus`: 200,000 dispatches in `43.03ms` — *.NET 8 benchmark, not Unity Profiler* |
+| Unity EditMode/PlayMode (12 tests), Workbench GUI, Profiler, Build | **PENDING** | Requires local Unity `6000.3.10f1` Editor + valid license |
 
 ## Documentation
-- [Architecture](ARCHITECTURE.md)
-- [Technical Specification](docs/TECHNICAL_SPECIFICATION.md)
-- [System Design Diagram](docs/SYSTEM_DESIGN_DIAGRAM.md)
-- [Setup Guide](docs/SETUP_GUIDE.md)
-- [Test Plan](docs/TEST_PLAN.md)
-- [Test Results](docs/TEST_RESULTS.md)
-- [Performance Report](docs/PERFORMANCE_REPORT.md)
-- [Deployment Guide](docs/DEPLOYMENT_GUIDE.md)
-- [Requirements Traceability Matrix](docs/RTM.md)
-- [AGENTS.md](AGENTS.md)
-- [LICENSE](LICENSE) · [NOTICE](NOTICE.md)
+[Architecture](ARCHITECTURE.md) · [Technical Specification](docs/TECHNICAL_SPECIFICATION.md) · [System Design Diagram](docs/SYSTEM_DESIGN_DIAGRAM.md) · [Setup Guide](docs/SETUP_GUIDE.md) · [Test Plan](docs/TEST_PLAN.md) · [Test Results](docs/TEST_RESULTS.md) · [Performance Report](docs/PERFORMANCE_REPORT.md) · [Deployment Guide](docs/DEPLOYMENT_GUIDE.md) · [RTM](docs/RTM.md) · [AGENTS.md](AGENTS.md) · [LICENSE](LICENSE) · [NOTICE](NOTICE.md)
 
-## Quick Verification
+## Quick Run
 ```bash
 dotnet run --project Tools/CoreChecks/CoreChecks.csproj -c Release
 ```
