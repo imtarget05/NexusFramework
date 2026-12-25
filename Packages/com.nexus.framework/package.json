@@ -1,0 +1,7 @@
+{
+  "name": "com.nexus.framework",
+  "version": "0.1.0",
+  "displayName": "Nexus Framework",
+  "unity": "6000.0",
+  "description": "Reusable game lifecycle, FSM, pool, events, HTTP and resource lease primitives."
+}

@@ -1,0 +1,9 @@
+{
+  "name": "NexusFramework.Editor",
+  "references": [
+    "NexusFramework.Demo"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ]
+}

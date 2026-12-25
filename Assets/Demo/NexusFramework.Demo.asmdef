@@ -1,0 +1,6 @@
+{
+  "name": "NexusFramework.Demo",
+  "references": [
+    "Nexus.Framework"
+  ]
+}
