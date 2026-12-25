@@ -7,3 +7,6 @@ UserSettings/
 .vs/
 *.csproj
 *.sln
+
+# Keep standalone .NET CoreChecks project file
+!Tools/CoreChecks/CoreChecks.csproj
